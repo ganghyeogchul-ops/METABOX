@@ -1,0 +1,338 @@
+/*
+ * MetaBox - 해외선물교육 전문
+ * Design Philosophy: Dark Financial Tech
+ * - Deep navy/charcoal background with gold accents for trust and authority
+ * - Trading terminal grid patterns as decorative elements
+ * - Asymmetric left-aligned layout for dynamism
+ * - Sharp edges and thin lines for precision
+ * Colors: #0A0E1A (deep navy black), #1A2340 (dark navy), #C9A84C (gold), #00D4FF (cyber blue)
+ * TEXT CONTRAST FIX: All body text uses oklch(0.85+) for readability on dark bg
+ */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* MetaBox Custom Colors */
+  --color-gold: oklch(0.72 0.12 78);
+  --color-gold-light: oklch(0.82 0.10 78);
+  --color-cyber-blue: oklch(0.78 0.18 210);
+  --color-navy-deep: oklch(0.12 0.03 260);
+  --color-navy-mid: oklch(0.18 0.04 260);
+  --color-navy-card: oklch(0.20 0.04 255);
+}
+
+:root {
+  --radius: 0.25rem;
+  /* Background: deep dark navy */
+  --background: oklch(0.10 0.025 260);
+  /* Foreground: bright white for maximum readability */
+  --foreground: oklch(0.95 0.005 210);
+  --card: oklch(0.16 0.035 258);
+  --card-foreground: oklch(0.95 0.005 210);
+  --popover: oklch(0.16 0.035 258);
+  --popover-foreground: oklch(0.95 0.005 210);
+  --primary: oklch(0.72 0.12 78);
+  --primary-foreground: oklch(0.10 0.025 260);
+  --secondary: oklch(0.20 0.04 258);
+  --secondary-foreground: oklch(0.90 0.005 210);
+  --muted: oklch(0.18 0.03 258);
+  /* Muted text: raised to 0.70 for readability */
+  --muted-foreground: oklch(0.70 0.010 210);
+  --accent: oklch(0.78 0.18 210);
+  --accent-foreground: oklch(0.10 0.025 260);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.72 0.12 78);
+  --chart-1: oklch(0.72 0.12 78);
+  --chart-2: oklch(0.78 0.18 210);
+  --chart-3: oklch(0.65 0.15 150);
+  --chart-4: oklch(0.70 0.18 30);
+  --chart-5: oklch(0.60 0.20 300);
+  --sidebar: oklch(0.14 0.03 258);
+  --sidebar-foreground: oklch(0.95 0.005 210);
+  --sidebar-primary: oklch(0.72 0.12 78);
+  --sidebar-primary-foreground: oklch(0.10 0.025 260);
+  --sidebar-accent: oklch(0.20 0.04 258);
+  --sidebar-accent-foreground: oklch(0.90 0.005 210);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.72 0.12 78);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Noto Sans KR', sans-serif;
+    /* Ensure base text is always visible */
+    color: oklch(0.95 0.005 210);
+  }
+  p, span, li, td, th, label, div {
+    /* Prevent invisible text inheritance */
+    color: inherit;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+
+  /* MetaBox Custom Components */
+  .font-display {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.05em;
+  }
+
+  .font-orbitron {
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  .gold-text {
+    color: oklch(0.72 0.12 78);
+  }
+
+  .gold-gradient {
+    background: linear-gradient(135deg, oklch(0.72 0.12 78), oklch(0.82 0.10 78), oklch(0.65 0.14 78));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .cyber-blue-text {
+    color: oklch(0.78 0.18 210);
+  }
+
+  .grid-bg {
+    background-image: 
+      linear-gradient(oklch(1 0 0 / 3%) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(1 0 0 / 3%) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .gold-border-left {
+    border-left: 3px solid oklch(0.72 0.12 78);
+  }
+
+  .gold-line {
+    height: 2px;
+    background: linear-gradient(90deg, oklch(0.72 0.12 78), transparent);
+  }
+
+  .card-dark {
+    background: oklch(0.16 0.035 258);
+    border: 1px solid oklch(1 0 0 / 10%);
+    transition: all 0.3s ease;
+  }
+
+  .card-dark:hover {
+    border-color: oklch(0.72 0.12 78 / 40%);
+    box-shadow: 0 8px 32px oklch(0.72 0.12 78 / 10%);
+    transform: translateY(-2px);
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, oklch(0.68 0.13 78), oklch(0.75 0.11 78));
+    color: oklch(0.10 0.025 260);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    transition: all 0.3s ease;
+    border: none;
+  }
+
+  .btn-gold:hover {
+    background: linear-gradient(135deg, oklch(0.75 0.11 78), oklch(0.82 0.10 78));
+    box-shadow: 0 4px 20px oklch(0.72 0.12 78 / 40%);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline-gold {
+    background: transparent;
+    color: oklch(0.72 0.12 78);
+    border: 1px solid oklch(0.72 0.12 78 / 60%);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    transition: all 0.3s ease;
+  }
+
+  .btn-outline-gold:hover {
+    background: oklch(0.72 0.12 78 / 10%);
+    border-color: oklch(0.72 0.12 78);
+    box-shadow: 0 4px 20px oklch(0.72 0.12 78 / 20%);
+  }
+
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, oklch(0.72 0.12 78 / 40%), transparent);
+  }
+
+  .stat-number {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    color: oklch(0.72 0.12 78);
+  }
+
+  .nav-link {
+    color: oklch(0.85 0.008 210);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: color 0.2s ease;
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: oklch(0.72 0.12 78);
+    transition: width 0.3s ease;
+  }
+
+  .nav-link:hover {
+    color: oklch(0.72 0.12 78);
+  }
+
+  .nav-link:hover::after {
+    width: 100%;
+  }
+
+  .tag-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 2px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .tag-gold {
+    background: oklch(0.72 0.12 78 / 15%);
+    color: oklch(0.72 0.12 78);
+    border: 1px solid oklch(0.72 0.12 78 / 30%);
+  }
+
+  .tag-blue {
+    background: oklch(0.78 0.18 210 / 15%);
+    color: oklch(0.78 0.18 210);
+    border: 1px solid oklch(0.78 0.18 210 / 30%);
+  }
+
+  .feature-icon-wrap {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: oklch(0.72 0.12 78 / 10%);
+    border: 1px solid oklch(0.72 0.12 78 / 25%);
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .scroll-reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── Global text contrast overrides ── */
+  /* Ensure all descriptive text is clearly readable */
+  .text-body {
+    color: oklch(0.85 0.008 210) !important;
+  }
+  .text-sub {
+    color: oklch(0.72 0.010 210) !important;
+  }
+  .text-muted-vis {
+    color: oklch(0.65 0.010 210) !important;
+  }
+}
